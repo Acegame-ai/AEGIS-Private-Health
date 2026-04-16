@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneur Performance Diagnostic — AEGIS Private Health</title>
+<meta name="description" content="You've optimised everything in your business. Your body is the last spreadsheet you haven't opened. Free 90-second performance diagnostic for founders.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#B7A06A;--gold-dark:#8C7845;--gold-pale:#F5EDD8;--gold-text:#5C4A1E;
+  --dark:#1A1A18;--mid:#555550;--muted:#888882;--bg:#FAFAF8;--white:#FFFFFF;
+  --border:#E0DDD5;--teal:#1D9E75;--coral:#D85A30;--purple:#7F77DD;--blue:#378ADD;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,250,248,.96);border-bottom:.5px solid var(--border);backdrop-filter:blur(8px);padding:0 1.5rem}
+.nav-inner{max-width:820px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:var(--dark);display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:2}
+.logo-name{font-family:'DM Serif Display',serif;font-size:14px;color:var(--dark)}
+.nav-pill{padding:8px 18px;background:var(--gold);color:white;border:none;border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;text-decoration:none;transition:background .15s}
+.nav-pill:hover{background:var(--gold-dark)}
+
+/* LAYOUT */
+.page{max-width:820px;margin:0 auto;padding:0 1.5rem}
+
+/* SECTION LABELS */
+.aida-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:500;padding:3px 10px;border-radius:4px;background:var(--gold-pale);color:var(--gold-text);margin-bottom:.9rem}
+.section-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:500;margin-bottom:.6rem}
+.divider{height:.5px;background:var(--border);margin:3rem 0}
+
+/* BUTTONS */
+.btn-main{display:inline-block;padding:16px 36px;background:var(--gold);color:white;border:none;border-radius:8px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;letter-spacing:.01em;transition:background .15s,transform .1s;text-decoration:none;text-align:center}
+.btn-main:hover{background:var(--gold-dark)}
+.btn-main:active{transform:scale(.98)}
+.btn-ghost{display:inline-block;padding:15px 24px;background:transparent;color:var(--mid);border:.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;transition:border-color .15s,color .15s;text-align:center}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-text)}
+.btn-full{display:block;width:100%;padding:18px;background:var(--gold);color:white;border:none;border-radius:8px;font-size:16px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;text-align:center;text-decoration:none;transition:background .15s}
+.btn-full:hover{background:var(--gold-dark)}
+
+/* ═══════════════════════════════════════════
+   1. ATTENTION — HEADLINE
+═══════════════════════════════════════════ */
+.hero{padding:5rem 0 3.5rem}
+.hero-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hero-eyebrow-text{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:500}
+.hero-headline{font-family:'DM Serif Display',serif;font-size:54px;line-height:1.08;color:var(--dark);letter-spacing:-.015em;margin-bottom:1.1rem}
+.hero-headline em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:18px;color:var(--mid);line-height:1.7;max-width:580px;margin-bottom:.75rem}
+.hero-sub strong{color:var(--dark);font-weight:500}
+.hero-proof-line{font-size:13px;color:var(--muted);margin-bottom:2rem}
+.hero-proof-line span{color:var(--teal);font-weight:500}
+.cta-cluster{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:.75rem}
+.cta-note{font-size:12px;color:var(--muted)}
+.cta-note b{color:var(--teal);font-weight:500}
+
+/* trust strip */
+.trust-strip{display:flex;align-items:center;background:var(--white);border:.5px solid var(--border);border-radius:10px;margin:2.5rem 0;overflow:hidden}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mid);padding:13px 18px;flex:1}
+.trust-item svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0}
+.trust-sep{width:.5px;height:34px;background:var(--border);flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   2. INTEREST — YOUR STORY
+═══════════════════════════════════════════ */
+.story-section{padding:2rem 0}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.story-avatar-col{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.story-avatar{width:120px;height:120px;border-radius:50%;background:var(--gold-pale);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold-text)}
+.story-name{font-size:14px;font-weight:500;color:var(--dark);text-align:center}
+.story-title{font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
+.credentials{display:flex;flex-direction:column;gap:6px;width:100%}
+.cred-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mid);padding:7px 10px;background:var(--bg);border:.5px solid var(--border);border-radius:6px}
+.cred-item svg{width:12px;height:12px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0}
+.story-text h2{font-family:'DM Serif Display',serif;font-size:28px;color:var(--dark);line-height:1.2;margin-bottom:1rem}
+.story-text h2 em{font-style:italic;color:var(--gold)}
+.story-text p{font-size:14.5px;color:var(--mid);line-height:1.75;margin-bottom:1rem}
+.story-text p strong{color:var(--dark);font-weight:500}
+.story-pull{padding:1rem 1.25rem;border-left:3px solid var(--gold);background:var(--gold-pale);border-radius:0 8px 8px 0;margin:1.25rem 0}
+.story-pull p{font-family:'DM Serif Display',serif;font-size:17px;color:var(--gold-text);line-height:1.4;font-style:italic;margin:0}
+
+/* ═══════════════════════════════════════════
+   3. INTEREST — BENEFITS
+═══════════════════════════════════════════ */
+.benefits-section{padding:2rem 0}
+.benefits-intro{font-size:15px;color:var(--mid);line-height:1.7;max-width:620px;margin-bottom:2rem}
+.benefits-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:2rem}
+.benefit-card{background:var(--white);border:.5px solid var(--border);border-radius:10px;padding:1.25rem;transition:border-color .15s}
+.benefit-card:hover{border-color:var(--gold)}
+.benefit-icon{width:34px;height:34px;border-radius:8px;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;margin-bottom:.75rem}
+.benefit-icon svg{width:16px;height:16px;stroke:var(--gold-text);fill:none;stroke-width:1.8}
+.benefit-title{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:4px}
+.benefit-desc{font-size:12px;color:var(--mid);line-height:1.55}
+.pain-vs-gain{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pvg-card{border-radius:10px;padding:1.25rem;border:.5px solid var(--border)}
+.pvg-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:500;margin-bottom:.75rem}
+.pvg-items{display:flex;flex-direction:column;gap:7px}
+.pvg-item{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--mid);line-height:1.45}
+.pvg-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+/* ═══════════════════════════════════════════
+   4. INTEREST — TESTIMONIALS
+═══════════════════════════════════════════ */
+.testi-section{padding:2rem 0}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.testi-card{background:var(--white);border:.5px solid var(--border);border-radius:10px;padding:1.25rem}
+.testi-stars{display:flex;gap:3px;margin-bottom:.75rem}
+.testi-stars span{width:12px;height:12px;background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);display:block}
+.testi-quote{font-size:13px;color:var(--mid);line-height:1.65;font-style:italic;margin-bottom:1rem}
+.testi-score{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;background:var(--gold-pale);border-radius:4px;font-size:11px;color:var(--gold-text);font-weight:500;margin-bottom:.75rem}
+.testi-author{display:flex;align-items:center;gap:9px}
+.testi-av{width:32px;height:32px;border-radius:50%;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--gold-text);flex-shrink:0}
+.testi-name{font-size:12px;font-weight:500;color:var(--dark)}
+.testi-role{font-size:11px;color:var(--muted)}
+.testi-featured{background:var(--dark);border:none;border-radius:12px;padding:1.75rem;grid-column:span 2}
+.testi-featured .testi-quote{color:#C8C5BC;font-size:16px;font-family:'DM Serif Display',serif;font-style:italic;line-height:1.5}
+.testi-featured .testi-name{color:white}
+.testi-featured .testi-role{color:var(--muted)}
+.testi-featured .testi-av{background:var(--gold);color:white}
+.testi-featured .testi-score{background:rgba(183,160,106,.2);color:var(--gold)}
+
+/* ═══════════════════════════════════════════
+   5. INTEREST — QUALIFIER
+═══════════════════════════════════════════ */
+.qualifier-section{padding:2rem 0}
+.qualifier-box{background:var(--dark);border-radius:14px;padding:2.25rem;margin-bottom:1.5rem}
+.qualifier-headline{font-family:'DM Serif Display',serif;font-size:26px;color:white;margin-bottom:1rem;line-height:1.2}
+.qualifier-headline em{font-style:italic;color:var(--gold)}
+.qualifier-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-yes,.q-no{border-radius:8px;padding:1rem 1.1rem}
+.q-yes{background:rgba(29,158,117,.12);border:.5px solid rgba(29,158,117,.3)}
+.q-no{background:rgba(216,90,48,.1);border:.5px solid rgba(216,90,48,.25)}
+.q-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:500;margin-bottom:.6rem}
+.q-yes .q-label{color:#1D9E75}
+.q-no .q-label{color:var(--coral)}
+.q-items{display:flex;flex-direction:column;gap:6px}
+.q-item{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#C8C5BC;line-height:1.45}
+.q-icon{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:8px;font-weight:700}
+.q-yes .q-icon{background:#1D9E75;color:white}
+.q-no .q-icon{background:var(--coral);color:white}
+
+/* ═══════════════════════════════════════════
+   6. DESIRE — INTRODUCE THE OFFER
+═══════════════════════════════════════════ */
+.introduce-section{padding:2rem 0}
+.introduce-hero{border:.5px solid var(--gold);border-radius:16px;padding:2.5rem;background:var(--white);text-align:center;margin-bottom:2rem}
+.product-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:var(--gold-pale);border:.5px solid var(--gold);border-radius:20px;font-size:11px;color:var(--gold-text);font-weight:500;letter-spacing:.05em;margin-bottom:1.25rem}
+.introduce-title{font-family:'DM Serif Display',serif;font-size:36px;color:var(--dark);line-height:1.15;margin-bottom:.75rem}
+.introduce-title em{font-style:italic;color:var(--gold)}
+.introduce-desc{font-size:15px;color:var(--mid);line-height:1.7;max-width:540px;margin:0 auto 1.5rem}
+.introduce-stats{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.istat{text-align:center}
+.istat-num{font-family:'DM Serif Display',serif;font-size:32px;color:var(--gold);line-height:1}
+.istat-label{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* ═══════════════════════════════════════════
+   7. DESIRE — WHAT'S INCLUDED
+═══════════════════════════════════════════ */
+.included-section{padding:2rem 0}
+.included-grid{display:flex;flex-direction:column;gap:10px}
+.included-item{display:flex;align-items:flex-start;gap:16px;padding:1.25rem 1.4rem;background:var(--white);border:.5px solid var(--border);border-radius:10px;transition:border-color .15s}
+.included-item:hover{border-color:var(--gold)}
+.inc-icon-wrap{width:42px;height:42px;border-radius:10px;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inc-icon-wrap svg{width:18px;height:18px;stroke:var(--gold-text);fill:none;stroke-width:1.8}
+.inc-title{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:3px}
+.inc-desc{font-size:13px;color:var(--mid);line-height:1.55}
+.inc-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;font-weight:500;margin-top:5px}
+.tag-free{background:#E1F5EE;color:#085041}
+.tag-bonus{background:var(--gold-pale);color:var(--gold-text)}
+
+/* ═══════════════════════════════════════════
+   8. DESIRE — WHAT MAKES IT UNIQUE
+═══════════════════════════════════════════ */
+.unique-section{padding:2rem 0}
+.unique-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:2rem}
+.unique-card{background:var(--white);border:.5px solid var(--border);border-radius:10px;padding:1.25rem;position:relative}
+.unique-num{font-family:'DM Serif Display',serif;font-size:42px;color:var(--gold-pale);line-height:1;margin-bottom:.25rem}
+.unique-title{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:4px}
+.unique-desc{font-size:12px;color:var(--mid);line-height:1.55}
+.vs-table{background:var(--white);border:.5px solid var(--border);border-radius:12px;overflow:hidden}
+.vs-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:.5px solid var(--border)}
+.vs-row:last-child{border-bottom:none}
+.vs-cell{padding:11px 14px;font-size:12.5px}
+.vs-header{background:var(--dark)}
+.vs-header .vs-cell{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+.vs-header .vs-cell:nth-child(2){color:var(--gold);font-weight:600}
+.vs-cell:nth-child(1){color:var(--mid)}
+.vs-cell:nth-child(2){color:var(--teal);font-weight:500}
+.vs-cell:nth-child(3){color:var(--coral)}
+.vs-row:not(.vs-header):hover{background:var(--bg)}
+
+/* ═══════════════════════════════════════════
+   9. DESIRE — GUARANTEE
+═══════════════════════════════════════════ */
+.guarantee-section{padding:2rem 0}
+.guarantee-box{display:flex;align-items:flex-start;gap:2rem;padding:2rem 2.25rem;background:var(--white);border:1.5px solid var(--gold);border-radius:14px}
+.guarantee-seal{width:90px;height:90px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;flex-direction:column;gap:2px}
+.guarantee-seal span:first-child{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.8);font-weight:500}
+.guarantee-seal span:last-child{font-family:'DM Serif Display',serif;font-size:20px;color:white;line-height:1}
+.guarantee-title{font-family:'DM Serif Display',serif;font-size:24px;color:var(--dark);margin-bottom:.6rem;line-height:1.2}
+.guarantee-body{font-size:14px;color:var(--mid);line-height:1.7}
+.guarantee-body strong{color:var(--dark);font-weight:500}
+
+/* ═══════════════════════════════════════════
+   10. DESIRE — MORE CREDIBILITY
+═══════════════════════════════════════════ */
+.credibility-section{padding:2rem 0}
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:2rem}
+.cred-card{background:var(--white);border:.5px solid var(--border);border-radius:10px;padding:1.1rem 1.25rem}
+.cred-card-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500;margin-bottom:.5rem}
+.cred-card-val{font-size:14px;color:var(--dark);font-weight:500;line-height:1.4}
+.cred-card-sub{font-size:12px;color:var(--mid);margin-top:2px}
+.media-strip{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--white);border:.5px solid var(--border);border-radius:10px;flex-wrap:wrap}
+.media-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500;white-space:nowrap}
+.media-sep{width:.5px;height:16px;background:var(--border)}
+.media-item{font-size:12px;color:var(--mid);font-style:italic}
+
+/* ═══════════════════════════════════════════
+   11. DESIRE — PRICE REVEAL
+═══════════════════════════════════════════ */
+.price-section{padding:2rem 0}
+.price-box{background:var(--dark);border-radius:16px;padding:2.5rem;text-align:center;position:relative;overflow:hidden}
+.price-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.price-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:500;margin-bottom:1rem}
+.price-title{font-family:'DM Serif Display',serif;font-size:28px;color:white;margin-bottom:1.5rem;line-height:1.2}
+.price-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:.75rem}
+.price-was{font-size:20px;color:var(--muted);text-decoration:line-through}
+.price-now{font-family:'DM Serif Display',serif;font-size:56px;color:var(--gold);line-height:1}
+.price-period{font-size:16px;color:var(--muted);align-self:flex-end;padding-bottom:8px}
+.price-note{font-size:13px;color:var(--muted);margin-bottom:2rem}
+.price-includes{display:flex;flex-direction:column;gap:8px;text-align:left;max-width:420px;margin:0 auto 2rem}
+.pi-item{display:flex;align-items:center;gap:10px;font-size:13px;color:#C8C5BC}
+.pi-check{width:16px;height:16px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pi-check svg{width:8px;height:8px;stroke:white;fill:none;stroke-width:2.5}
+.price-urgency{font-size:12px;color:var(--gold);margin-top:1rem;font-style:italic}
+
+/* ═══════════════════════════════════════════
+   12. ACTION — SALES CTA
+═══════════════════════════════════════════ */
+.action-section{padding:2rem 0}
+.action-box{text-align:center;padding:3rem 2rem;background:var(--white);border:1.5px solid var(--gold);border-radius:16px}
+.action-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:500;margin-bottom:.75rem}
+.action-headline{font-family:'DM Serif Display',serif;font-size:38px;color:var(--dark);margin-bottom:.6rem;line-height:1.15}
+.action-headline em{font-style:italic;color:var(--gold)}
+.action-sub{font-size:15px;color:var(--mid);margin-bottom:2rem;line-height:1.7;max-width:480px;margin-left:auto;margin-right:auto}
+.action-note{font-size:12px;color:var(--muted);margin-top:.75rem}
+.action-trust{display:flex;justify-content:center;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.at-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.at-item svg{width:12px;height:12px;stroke:var(--teal);fill:none;stroke-width:2}
+
+/* ═══════════════════════════════════════════
+   13. ACTION — FAQ
+═══════════════════════════════════════════ */
+.faq-section{padding:2rem 0 1rem}
+.faq-intro{font-size:15px;color:var(--mid);line-height:1.7;margin-bottom:2rem;max-width:540px}
+.faq-list{display:flex;flex-direction:column;gap:0}
+.faq-item{border-bottom:.5px solid var(--border);cursor:pointer}
+.faq-item:first-child{border-top:.5px solid var(--border)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0;gap:1rem}
+.faq-q-text{font-size:14px;font-weight:500;color:var(--dark);line-height:1.4}
+.faq-icon{width:20px;height:20px;border-radius:50%;border:.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s,background .15s}
+.faq-icon svg{width:10px;height:10px;stroke:var(--mid);fill:none;stroke-width:2;transition:transform .2s}
+.faq-item.open .faq-icon{background:var(--gold);border-color:var(--gold)}
+.faq-item.open .faq-icon svg{stroke:white;transform:rotate(45deg)}
+.faq-a{font-size:13.5px;color:var(--mid);line-height:1.7;padding:0 0 1.1rem;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* FOOTER */
+.footer{border-top:.5px solid var(--border);padding:2rem 0 3rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.footer-brand .logo-name{font-size:13px}
+.footer-brand p{font-size:11px;color:var(--muted);margin-top:.35rem;line-height:1.5}
+.footer-links{display:flex;flex-direction:column;gap:4px;text-align:right}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:11px;color:var(--muted);text-align:right;width:100%}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero-headline{animation:fadeUp .6s ease both}
+.hero-sub{animation:fadeUp .6s .1s ease both}
+.cta-cluster{animation:fadeUp .6s .2s ease both}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .hero-headline{font-size:32px}
+  .hero-sub{font-size:16px}
+  .story-grid,.benefits-grid,.testi-grid,.unique-grid,.cred-grid,.qualifier-grid,.pain-vs-gain{grid-template-columns:1fr}
+  .testi-featured{grid-column:span 1}
+  .pillars-grid{grid-template-columns:1fr 1fr}
+  .trust-strip{flex-direction:column}
+  .trust-sep{width:100%;height:.5px}
+  .trust-item{width:100%}
+  .cta-cluster{flex-direction:column}
+  .btn-main,.btn-ghost{text-align:center;width:100%}
+  .introduce-stats{gap:1.25rem}
+  .guarantee-box{flex-direction:column;align-items:center;text-align:center}
+  .price-row{flex-wrap:wrap}
+  .action-headline{font-size:28px}
+  .footer{flex-direction:column}
+  .footer-links,.footer-copy{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 13 13"><path d="M6.5 1v11M2 6.5h9"/></svg></div>
+      <span class="logo-name">AEGIS Private Health</span>
+    </a>
+    <a href="#action" class="nav-pill">Take the diagnostic — free</a>
+  </div>
+</nav>
+
+<div class="page" id="top">
+
+<!-- ═══════════════════════════════════════════
+     1. ATTENTION — HEADLINE
+═══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="aida-tag">Attention</div>
+  <div class="hero-eyebrow">
+    <div class="hero-dot"></div>
+    <span class="hero-eyebrow-text">Free · 90 seconds · Physician-designed · Results to your inbox</span>
+  </div>
+  <h1 class="hero-headline">
+    You've optimised<br>everything in your business.<br>
+    <em>Your body is the last<br>spreadsheet you haven't opened.</em>
+  </h1>
+  <p class="hero-sub">
+    In 90 seconds, find out <strong>exactly where you're leaking performance</strong> — and get a personalised 3-step fix protocol sent to your inbox the moment you're done.
+  </p>
+  <p class="hero-proof-line">Taken by <span>founders, CEOs and operators</span> who know something is costing them — but haven't named it yet.</p>
+  <div class="cta-cluster">
+    <a href="#action" class="btn-main">Run my diagnostic — it's free</a>
+    <a href="#how-it-works" class="btn-ghost">See how it works</a>
+  </div>
+  <p class="cta-note"><b>No credit card.</b> No fluff. One email. Results delivered instantly.</p>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-item"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M2 7h10"/></svg>Physician-designed diagnostic</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1"/></svg>Completes in 90 seconds</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item"><svg viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 4"/></svg>Full protocol to inbox — free</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item"><svg viewBox="0 0 14 14"><rect x="2" y="3" width="10" height="8" rx="1.5"/><path d="M2 6.5h10"/></svg>Value before your email</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     2. INTEREST — YOUR STORY
+═══════════════════════════════════════════ -->
+<section class="story-section">
+  <div class="aida-tag">Interest — Your Story</div>
+  <div class="story-grid">
+    <div class="story-avatar-col">
+      <div class="story-avatar">Dr</div>
+      <div class="story-name">Dr. [Your Name]</div>
+      <div class="story-title">Physician · Founder Health Strategist<br>AEGIS Private Health</div>
+      <div class="credentials">
+        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Qualified physician, [X] years clinical practice</div>
+        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>John Maxwell Certified Coach</div>
+        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Founder, AEGIS Private Health</div>
+        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Works exclusively with founders &amp; leaders</div>
+        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Expert in performance longevity medicine</div>
+      </div>
+    </div>
+    <div class="story-text">
+      <h2>I was the doctor<br>founders called<br><em>after</em> the breakdown.</h2>
+      <p>After years in clinical practice, I kept seeing the same pattern. High-performing founders, operators and executives — brilliant at building businesses — arriving at my clinic with the same presentation: burnt out, hormonally dysregulated, chronically sleep-deprived, and genuinely shocked that their body had staged a revolt.</p>
+      <p>They weren't negligent people. They were <strong>optimisers who had never run the numbers on themselves.</strong> They knew their CAC, their LTV, their runway. They didn't know their cortisol baseline, their sleep architecture, or when their last cardiovascular check was.</p>
+      <div class="story-pull">
+        <p>"The most expensive thing I see in my clinic isn't illness. It's a founder who's been operating at 65% capacity for three years and mistaken it for their personality."</p>
+      </div>
+      <p>I built this diagnostic because the conversation needs to happen earlier — before the crisis, not after it. Your body is the founding infrastructure. Everything else runs on top of it.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     3. INTEREST — BENEFITS
+═══════════════════════════════════════════ -->
+<section class="benefits-section">
+  <div class="aida-tag">Interest — Benefits</div>
+  <div class="section-eyebrow">What changes when you know your number</div>
+  <p class="benefits-intro">The diagnostic doesn't just give you a score. It gives you a precise map of where your performance is leaking — and the specific interventions that close those gaps.</p>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 16 16"><path d="M8 2v12M3 7l5-5 5 5"/></svg></div>
+      <div class="benefit-title">Sharper decisions, all day</div>
+      <div class="benefit-desc">Protect your peak cognitive window. Stop making high-stakes choices when your brain is running on fumes.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v4l2.5 1.5"/></svg></div>
+      <div class="benefit-title">Consistent energy, no crash</div>
+      <div class="benefit-desc">Break the caffeine-crash cycle. Build an energy architecture that sustains output without the 3pm collapse.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 16 16"><path d="M2 8l4 4 8-8"/></svg></div>
+      <div class="benefit-title">Wake up actually restored</div>
+      <div class="benefit-desc">Fix the sleep quality issues compounding your cognitive debt. Most founders don't have a sleep quantity problem — they have a sleep quality problem.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 16 16"><path d="M3 12l2-4 3 3 2-6 3 7"/></svg></div>
+      <div class="benefit-title">A regulated nervous system</div>
+      <div class="benefit-desc">Respond instead of react. Build the stress resilience architecture that keeps you functional under genuine pressure.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="2"/><path d="M3 7h10"/></svg></div>
+      <div class="benefit-title">Know your health baseline</div>
+      <div class="benefit-desc">Most founders haven't had a full health check in years. You cannot manage what you don't measure.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg viewBox="0 0 16 16"><path d="M8 2c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 3v3.5l2.5 1.5"/></svg></div>
+      <div class="benefit-title">Longevity, not just today</div>
+      <div class="benefit-desc">Build the biological runway to match your business ambitions. Performance at 55 starts with decisions at 35.</div>
+    </div>
+  </div>
+
+  <div class="pain-vs-gain">
+    <div class="pvg-card" style="background:#FDF1EE;border-color:#F0997B">
+      <div class="pvg-label" style="color:var(--coral)">Without the diagnostic</div>
+      <div class="pvg-items">
+        <div class="pvg-item"><div class="pvg-dot" style="background:var(--coral)"></div>Operating on a performance deficit you've normalised</div>
+        <div class="pvg-item"><div class="pvg-dot" style="background:var(--coral)"></div>Making strategy decisions on a compromised brain</div>
+        <div class="pvg-item"><div class="pvg-dot" style="background:var(--coral)"></div>No baseline — no way to know what's getting worse</div>
+        <div class="pvg-item"><div class="pvg-dot" style="background:var(--coral)"></div>Waiting until the body forces a hard stop</div>
+      </div>
+    </div>
+    <div class="pvg-card" style="background:#EAF7F2;border-color:#5DCAA5">
+      <div class="pvg-label" style="color:var(--teal)">With the diagnostic</div>
+      <div class="pvg-items">
+        <div class="pvg-item"><div class="pvg-dot" style="background:var(--teal)"></div>Your exact performance score and your #1 gap — named</div>
+        <div class="pvg-item"><div class="pvg-dot" style="background:var(--teal)"></div>A 3-step protocol you can start implementing tonight</div>
+        <div class="pvg-item"><div class="pvg-dot" style="background:var(--teal)"></div>A baseline you can measure improvement against</div>
+        <div class="pvg-item"><div class="pvg-dot" style="background:var(--teal)"></div>A clear path to your strategy session if you want it</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     4. INTEREST — TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section class="testi-section">
+  <div class="aida-tag">Interest — Testimonials</div>
+  <div class="section-eyebrow">What founders say after taking the diagnostic</div>
+
+  <div class="testi-grid">
+    <div class="testi-card testi-featured">
+      <div class="testi-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="testi-score">Scored 61/100 · Weakest pillar: Sleep</div>
+      <div class="testi-quote">"I thought I was fine. The sleep result was the wake-up call I didn't know I needed. I'd normalised the fog so completely I thought it was just ageing. Six weeks in — I'm a different person in the boardroom. My co-founder noticed before I did."</div>
+      <div class="testi-author">
+        <div class="testi-av">MK</div>
+        <div><div class="testi-name">M.K.</div><div class="testi-role">Founder, Series A SaaS · London</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="testi-score">Scored 58/100 · Weakest: Energy</div>
+      <div class="testi-quote">"The 3-step energy protocol was the first thing I've actually stuck to in 2 years. Week 3 and the afternoon crash is gone. I didn't believe it would work that fast."</div>
+      <div class="testi-author">
+        <div class="testi-av">JT</div>
+        <div><div class="testi-name">J.T.</div><div class="testi-role">CEO, Professional Services</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="testi-score">Scored 44/100 · Weakest: Decisions</div>
+      <div class="testi-quote">"My decision clarity score was 40. That number haunted me. We changed one meeting structure and the difference in strategic thinking was immediate."</div>
+      <div class="testi-author">
+        <div class="testi-av">AR</div>
+        <div><div class="testi-name">A.R.</div><div class="testi-role">MD, PE-backed business</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="testi-score">Scored 67/100 · Weakest: Stress</div>
+      <div class="testi-quote">"I'd been telling myself I'd sort health out after the fundraise. Took this on a whim. Booked a session. That conversation was the best 30 minutes I spent all quarter."</div>
+      <div class="testi-author">
+        <div class="testi-av">SL</div>
+        <div><div class="testi-name">S.L.</div><div class="testi-role">Co-founder, FinTech startup</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     5. INTEREST — QUALIFIER
+═══════════════════════════════════════════ -->
+<section class="qualifier-section">
+  <div class="aida-tag">Interest — Qualifier</div>
+  <div class="qualifier-box">
+    <div class="qualifier-headline">This diagnostic is built<br>for a <em>specific</em> person.</div>
+    <div class="qualifier-grid">
+      <div class="q-yes">
+        <div class="q-label">This is for you if...</div>
+        <div class="q-items">
+          <div class="q-item"><div class="q-icon">✓</div>You're a founder, CEO, or senior operator</div>
+          <div class="q-item"><div class="q-icon">✓</div>You know something is off but can't name it precisely</div>
+          <div class="q-item"><div class="q-icon">✓</div>Your performance matters to more than just yourself</div>
+          <div class="q-item"><div class="q-icon">✓</div>You want evidence, not inspiration</div>
+          <div class="q-item"><div class="q-icon">✓</div>You treat the body as a business asset, not an afterthought</div>
+        </div>
+      </div>
+      <div class="q-no">
+        <div class="q-label">This is not for you if...</div>
+        <div class="q-items">
+          <div class="q-item"><div class="q-icon">✕</div>You're looking for generic wellness advice</div>
+          <div class="q-item"><div class="q-icon">✕</div>You're not willing to be honest in your answers</div>
+          <div class="q-item"><div class="q-icon">✕</div>You want motivation, not a protocol</div>
+          <div class="q-item"><div class="q-icon">✕</div>You're not open to changing one system in your week</div>
+          <div class="q-item"><div class="q-icon">✕</div>You believe your current state is just how you are</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     6. DESIRE — INTRODUCE THE OFFER
+═══════════════════════════════════════════ -->
+<section class="introduce-section" id="how-it-works">
+  <div class="aida-tag">Desire — The Offer</div>
+  <div class="introduce-hero">
+    <div class="product-badge">Introducing</div>
+    <div class="introduce-title">The Entrepreneur<br><em>Performance Diagnostic</em></div>
+    <p class="introduce-desc">A physician-designed, 90-second self-assessment that benchmarks your performance across 5 biological pillars — and delivers a personalised 3-step protocol mapped to your #1 gap.</p>
+    <div class="introduce-stats">
+      <div class="istat"><div class="istat-num">5</div><div class="istat-label">Pillars assessed</div></div>
+      <div class="istat"><div class="istat-num">10</div><div class="istat-label">Targeted questions</div></div>
+      <div class="istat"><div class="istat-num">90s</div><div class="istat-label">To complete</div></div>
+      <div class="istat"><div class="istat-num">3</div><div class="istat-label">Actionable steps</div></div>
+    </div>
+  </div>
+
+  <!-- Pillar cards -->
+  <div class="section-eyebrow" style="margin-bottom:1rem">The 5 performance pillars</div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+    <div style="border-radius:10px;padding:1rem .85rem;background:var(--white);border-top:3px solid #B7A06A;border:.5px solid var(--border);border-top-width:3px">
+      <div style="font-size:12px;font-weight:500;color:var(--dark);margin-bottom:3px">Energy</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.4">Fuel cycle, crashes, caffeine dependency</div>
+    </div>
+    <div style="border-radius:10px;padding:1rem .85rem;background:var(--white);border:.5px solid var(--border);border-top:3px solid #1D9E75">
+      <div style="font-size:12px;font-weight:500;color:var(--dark);margin-bottom:3px">Sleep</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.4">Restoration, cognition, sleep debt</div>
+    </div>
+    <div style="border-radius:10px;padding:1rem .85rem;background:var(--white);border:.5px solid var(--border);border-top:3px solid #7F77DD">
+      <div style="font-size:12px;font-weight:500;color:var(--dark);margin-bottom:3px">Stress</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.4">Nervous system load, recovery protocols</div>
+    </div>
+    <div style="border-radius:10px;padding:1rem .85rem;background:var(--white);border:.5px solid var(--border);border-top:3px solid #378ADD">
+      <div style="font-size:12px;font-weight:500;color:var(--dark);margin-bottom:3px">Decisions</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.4">Cognitive load, peak window</div>
+    </div>
+    <div style="border-radius:10px;padding:1rem .85rem;background:var(--white);border:.5px solid var(--border);border-top:3px solid #D85A30">
+      <div style="font-size:12px;font-weight:500;color:var(--dark);margin-bottom:3px">Vitality</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.4">Training, health markers, longevity</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     7. DESIRE — WHAT'S INCLUDED
+═══════════════════════════════════════════ -->
+<section class="included-section">
+  <div class="aida-tag">Desire — What's Included</div>
+  <div class="section-eyebrow">Everything you get — completely free</div>
+
+  <div class="included-grid">
+    <div class="included-item">
+      <div class="inc-icon-wrap"><svg viewBox="0 0 18 18"><path d="M9 2v14M4 8l5-5 5 5"/></svg></div>
+      <div>
+        <div class="inc-title">Your CEO Performance Score <span class="inc-tag tag-free">Free</span></div>
+        <div class="inc-desc">A single score out of 100 that benchmarks your current performance level. Calibrated across all 5 pillars. The number that founders don't know they're missing.</div>
+      </div>
+    </div>
+    <div class="included-item">
+      <div class="inc-icon-wrap"><svg viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M3 8h12M8 3v12"/></svg></div>
+      <div>
+        <div class="inc-title">Full pillar-by-pillar breakdown <span class="inc-tag tag-free">Free</span></div>
+        <div class="inc-desc">Scores across all 5 pillars — Energy, Sleep, Stress Resilience, Decision Clarity, and Physical Vitality. Instantly see where you're strong and where you're bleeding.</div>
+      </div>
+    </div>
+    <div class="included-item">
+      <div class="inc-icon-wrap"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="M9 6v4l2.5 1.5"/></svg></div>
+      <div>
+        <div class="inc-title">Your #1 performance leak, named <span class="inc-tag tag-free">Free</span></div>
+        <div class="inc-desc">Not a vague category — the specific pillar costing you the most, with a precise explanation of the biological mechanism behind it.</div>
+      </div>
+    </div>
+    <div class="included-item">
+      <div class="inc-icon-wrap"><svg viewBox="0 0 18 18"><path d="M4 9h10M4 5h10M4 13h6"/></svg></div>
+      <div>
+        <div class="inc-title">Personalised 3-step fix protocol <span class="inc-tag tag-free">Free</span></div>
+        <div class="inc-desc">Three specific interventions — one for tonight, one for this week, one for this month — mapped directly to your weakest pillar. Evidence-based. Immediately actionable.</div>
+      </div>
+    </div>
+    <div class="included-item">
+      <div class="inc-icon-wrap"><svg viewBox="0 0 18 18"><path d="M3 9l4 4 8-8"/></svg></div>
+      <div>
+        <div class="inc-title">Results delivered to your inbox <span class="inc-tag tag-free">Free</span></div>
+        <div class="inc-desc">Your full results, pillar breakdown, and protocol emailed immediately. A record you can return to, track against, and share with a clinician or coach.</div>
+      </div>
+    </div>
+    <div class="included-item">
+      <div class="inc-icon-wrap"><svg viewBox="0 0 18 18"><path d="M9 3a6 6 0 1 1 0 12A6 6 0 0 1 9 3zM9 7v4M9 12v.5"/></svg></div>
+      <div>
+        <div class="inc-title">Complimentary strategy session invite <span class="inc-tag tag-bonus">Bonus</span></div>
+        <div class="inc-desc">After your results, you'll receive an invitation to a complimentary 30-minute Health Strategy Session — where we build a full personalised protocol around your score. No obligation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     8. DESIRE — WHAT MAKES IT UNIQUE
+═══════════════════════════════════════════ -->
+<section class="unique-section">
+  <div class="aida-tag">Desire — What Makes It Unique</div>
+  <div class="section-eyebrow">Why this is different from every other health tool you've ignored</div>
+
+  <div class="unique-grid">
+    <div class="unique-card">
+      <div class="unique-num">01</div>
+      <div class="unique-title">Built by a physician, not a wellness brand</div>
+      <div class="unique-desc">Every question, scoring algorithm and protocol is grounded in clinical medicine and performance science. Not trend-driven content. Not generic wellbeing advice.</div>
+    </div>
+    <div class="unique-card">
+      <div class="unique-num">02</div>
+      <div class="unique-title">Designed for the founder's life, not the ideal life</div>
+      <div class="unique-desc">The protocols account for unpredictable schedules, high cognitive load, and travel. Minimum effective dose interventions that work in imperfect conditions.</div>
+    </div>
+    <div class="unique-card">
+      <div class="unique-num">03</div>
+      <div class="unique-title">Business language, not wellness language</div>
+      <div class="unique-desc">We talk about performance leaks, cognitive capital, decision architecture and biological infrastructure — not "wellness journeys" or "mindful mornings."</div>
+    </div>
+    <div class="unique-card">
+      <div class="unique-num">04</div>
+      <div class="unique-title">Value before your email — always</div>
+      <div class="unique-desc">You complete the full diagnostic and see your score before you're asked for anything. The email gate unlocks more detail, not the basic result. Trust first.</div>
+    </div>
+  </div>
+
+  <div class="vs-table">
+    <div class="vs-row vs-header">
+      <div class="vs-cell">Feature</div>
+      <div class="vs-cell">This diagnostic</div>
+      <div class="vs-cell">Typical wellness tool</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Physician-designed</div>
+      <div class="vs-cell">Yes — clinical framework</div>
+      <div class="vs-cell">Rarely, if ever</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Specific to founders</div>
+      <div class="vs-cell">Built exclusively for this</div>
+      <div class="vs-cell">Generic population</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Actionable protocol</div>
+      <div class="vs-cell">3-step fix, startable tonight</div>
+      <div class="vs-cell">Score only, no fix</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Value before email gate</div>
+      <div class="vs-cell">Full quiz + score teased first</div>
+      <div class="vs-cell">Gate before anything</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Business performance frame</div>
+      <div class="vs-cell">Every question &amp; output</div>
+      <div class="vs-cell">Wellness / lifestyle frame</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Cost</div>
+      <div class="vs-cell">Free</div>
+      <div class="vs-cell">Often gated or paid</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     9. DESIRE — GUARANTEE
+═══════════════════════════════════════════ -->
+<section class="guarantee-section">
+  <div class="aida-tag">Desire — Guarantee</div>
+  <div class="guarantee-box">
+    <div class="guarantee-seal">
+      <span>100%</span>
+      <span>Free</span>
+    </div>
+    <div>
+      <div class="guarantee-title">The No-Risk Diagnostic Promise</div>
+      <p class="guarantee-body">
+        The diagnostic is completely free. No credit card. No hidden upsell before you see your results. No nurture sequence unless you opt in. <strong>If you complete all 10 questions and don't find the result useful — you've lost 90 seconds.</strong> That is the only risk here.<br><br>
+        The strategy session is also complimentary. No obligation to continue beyond the call. If it's not the right fit, I'll tell you that on the call — and you'll still leave with something useful. <strong>That is a guarantee.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     10. DESIRE — MORE CREDIBILITY
+═══════════════════════════════════════════ -->
+<section class="credibility-section">
+  <div class="aida-tag">Desire — More Credibility</div>
+  <div class="section-eyebrow">The clinical and coaching foundation behind this work</div>
+
+  <div class="cred-grid">
+    <div class="cred-card">
+      <div class="cred-card-label">Medical Qualification</div>
+      <div class="cred-card-val">[Your Medical Degree] — [Institution]</div>
+      <div class="cred-card-sub">[X] years of clinical practice across [specialisms]</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-card-label">Coaching Certification</div>
+      <div class="cred-card-val">John Maxwell Certified Professional</div>
+      <div class="cred-card-sub">Elite coaching programme for high-performance leaders</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-card-label">Practice Founded</div>
+      <div class="cred-card-val">AEGIS Private Health</div>
+      <div class="cred-card-sub">Medical concierge for high-net-worth individuals and founders</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-card-label">Also Founder Of</div>
+      <div class="cred-card-val">SimplyHealth and Wealth</div>
+      <div class="cred-card-sub">Bridging clinical medicine with entrepreneurial performance</div>
+    </div>
+  </div>
+
+  <div class="media-strip">
+    <span class="media-label">As featured in / spoken at</span>
+    <div class="media-sep"></div>
+    <span class="media-item">[Publication or event]</span>
+    <div class="media-sep"></div>
+    <span class="media-item">[Publication or event]</span>
+    <div class="media-sep"></div>
+    <span class="media-item">[Publication or event]</span>
+    <div class="media-sep"></div>
+    <span class="media-item">[Podcast or platform]</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     11. DESIRE — PRICE REVEAL
+═══════════════════════════════════════════ -->
+<section class="price-section">
+  <div class="aida-tag">Desire — Price</div>
+  <div class="price-box">
+    <div class="price-eyebrow">The investment</div>
+    <div class="price-title">The Entrepreneur Performance Diagnostic<br>+ Complimentary Strategy Session</div>
+    <div class="price-row">
+      <div class="price-was">£297 value</div>
+      <div class="price-now">£0</div>
+      <div class="price-period">today</div>
+    </div>
+    <div class="price-note">The diagnostic is free. The strategy session is complimentary. No strings. No surprises.</div>
+    <div class="price-includes">
+      <div class="pi-item"><div class="pi-check"><svg viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3"/></svg></div>Full 10-question performance diagnostic</div>
+      <div class="pi-item"><div class="pi-check"><svg viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3"/></svg></div>CEO Performance Score (out of 100)</div>
+      <div class="pi-item"><div class="pi-check"><svg viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3"/></svg></div>5-pillar breakdown emailed to inbox</div>
+      <div class="pi-item"><div class="pi-check"><svg viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3"/></svg></div>Personalised 3-step fix protocol</div>
+      <div class="pi-item"><div class="pi-check"><svg viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3"/></svg></div>30-minute complimentary strategy session</div>
+    </div>
+    <a href="#action" class="btn-full" style="max-width:380px;margin:0 auto;display:block">Claim your free diagnostic now</a>
+    <div class="price-urgency">Strategy session slots are limited — availability refreshes monthly.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     12. ACTION — SALES CTA
+═══════════════════════════════════════════ -->
+<section class="action-section" id="action">
+  <div class="aida-tag">Action — Take the Diagnostic</div>
+  <div class="action-box">
+    <div class="action-eyebrow">Free diagnostic · No obligation · Results instantly</div>
+    <h2 class="action-headline">Open the last<br><em>spreadsheet.</em></h2>
+    <p class="action-sub">90 seconds. Your performance score, your weakest pillar, and your personalised fix protocol — in your inbox before your next meeting.</p>
+    <a href="YOUR-DIAGNOSTIC-LINK-HERE" class="btn-main" style="font-size:16px;padding:18px 44px">Run my diagnostic now — it's free</a>
+    <p class="action-note">Free · No credit card · One email · Unsubscribe anytime · Results delivered instantly</p>
+    <div class="action-trust">
+      <div class="at-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Physician-designed</div>
+      <div class="at-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>90 seconds to complete</div>
+      <div class="at-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>No spam. Ever.</div>
+      <div class="at-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Data never sold or shared</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     13. ACTION — FAQ
+═══════════════════════════════════════════ -->
+<section class="faq-section">
+  <div class="aida-tag">Action — FAQ</div>
+  <div class="section-eyebrow">Frequently asked questions</div>
+  <p class="faq-intro">Everything founders ask before they take the diagnostic — answered directly.</p>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Is this actually free? What's the catch?</span>
+        <div class="faq-icon"><svg viewBox="0 0 10 10"><path d="M2 5h6M5 2v6"/></svg></div>
+      </div>
+      <div class="faq-a">Yes — completely free. The diagnostic, your results, and the 3-step protocol are all delivered at no cost. The complimentary strategy session is also free. There is no hidden upsell before you receive your results. If you'd like to work with me beyond the strategy session, I'll explain what that looks like on the call — and only if it makes sense for you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">How long does it actually take?</span>
+        <div class="faq-icon"><svg viewBox="0 0 10 10"><path d="M2 5h6M5 2v6"/></svg></div>
+      </div>
+      <div class="faq-a">90 seconds for the diagnostic if you answer quickly. Some founders take 3–4 minutes because a question prompts genuine reflection — which is a good sign. Your results and protocol are delivered to your inbox within seconds of submitting your email.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Why do you need my email?</span>
+        <div class="faq-icon"><svg viewBox="0 0 10 10"><path d="M2 5h6M5 2v6"/></svg></div>
+      </div>
+      <div class="faq-a">Your full results, pillar breakdown, and personalised protocol are sent via email so you have a record to return to. You see your score and weakest pillar on screen first — the email unlocks the full detail. You'll receive one results email. No nurture sequence unless you explicitly opt in. No spam. Unsubscribe in one click at any time.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">I'm not a startup founder — is this still relevant?</span>
+        <div class="faq-icon"><svg viewBox="0 0 10 10"><path d="M2 5h6M5 2v6"/></svg></div>
+      </div>
+      <div class="faq-a">Yes. The diagnostic is built for anyone making high-stakes decisions under sustained pressure — that includes CEOs, managing directors, senior operators, investors, and anyone leading a business or team at scale. If your performance affects others, your health affects your performance, and this diagnostic applies to you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">What happens after the strategy session?</span>
+        <div class="faq-icon"><svg viewBox="0 0 10 10"><path d="M2 5h6M5 2v6"/></svg></div>
+      </div>
+      <div class="faq-a">The strategy session is 30 minutes. I'll review your diagnostic results, explain what your pattern suggests about the next 6–12 months, and give you 3 specific actions to take immediately — whether you work with me further or not. If there's a fit for a deeper engagement, I'll explain what that looks like. There is no obligation to proceed and no hard sell.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">How is this different from seeing my GP?</span>
+        <div class="faq-icon"><svg viewBox="0 0 10 10"><path d="M2 5h6M5 2v6"/></svg></div>
+      </div>
+      <div class="faq-a">A GP appointment addresses symptoms and acute concerns within a 10-minute window. This diagnostic is proactive — it surfaces performance deficits before they become clinical problems, and it's specifically calibrated to the pressures of running a business. It complements GP care; it doesn't replace it. If your diagnostic reveals markers that warrant clinical investigation, I'll tell you that explicitly.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">I've tried health programmes before and they never stick. Why would this be different?</span>
+        <div class="faq-icon"><svg viewBox="0 0 10 10"><path d="M2 5h6M5 2v6"/></svg></div>
+      </div>
+      <div class="faq-a">Most programmes fail founders because they're designed for people with stable schedules, stable energy, and the luxury of routine. The protocols we build are minimum effective dose — the smallest change that produces the largest measurable result, designed to function in imperfect conditions. They're anchored to things you already do, not stacked on top of an already full life.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Is my data safe?</span>
+        <div class="faq-icon"><svg viewBox="0 0 10 10"><path d="M2 5h6M5 2v6"/></svg></div>
+      </div>
+      <div class="faq-a">Your data is private. We do not sell, share, or rent your information to any third party under any circumstances. Your diagnostic results are personal health data and are treated with full clinical confidentiality. You can request deletion of your data at any time by emailing us directly.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINAL REPEAT CTA -->
+<div style="text-align:center;padding:2rem 0 3rem">
+  <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:500;margin-bottom:.6rem">Still here? That means something.</div>
+  <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--dark);margin-bottom:.75rem;line-height:1.2">The spreadsheet isn't going to open itself.</div>
+  <a href="YOUR-DIAGNOSTIC-LINK-HERE" class="btn-main">Run my diagnostic — free</a>
+  <p style="font-size:12px;color:var(--muted);margin-top:.75rem">90 seconds · Free · No credit card · Results to inbox</p>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 13 13"><path d="M6.5 1v11M2 6.5h9"/></svg></div>
+      <span class="logo-name">AEGIS Private Health</span>
+    </div>
+    <p style="margin-top:.5rem">Physician-designed performance health for founders &amp; leaders.</p>
+  </div>
+  <div class="footer-links">
+    <a href="YOUR-DIAGNOSTIC-LINK-HERE">Take the diagnostic</a>
+    <a href="YOUR-STRATEGY-SESSION-LINK">Book a strategy session</a>
+    <a href="mailto:hello@yourdomain.com">Contact</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 AEGIS Private Health &middot; All rights reserved &middot; Your data is private. We never sell or share your information.</div>
+</footer>
+
+</div><!-- end .page -->
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
