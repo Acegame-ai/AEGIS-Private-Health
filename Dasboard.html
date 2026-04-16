@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneur Performance Diagnostic</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B7A06A;
+    --gold-dark: #8C7845;
+    --gold-pale: #F5EDD8;
+    --gold-text: #5C4A1E;
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.09);
+    --border-med: rgba(0,0,0,0.15);
+    --text: #1A1A18;
+    --text-mid: #555550;
+    --text-muted: #888882;
+    --teal: #1D9E75;
+    --purple: #7F77DD;
+    --blue: #378ADD;
+    --coral: #D85A30;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .logo-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 3rem;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-mark svg {
+    width: 16px;
+    height: 16px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .logo-name {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 15px;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* --- INTRO --- */
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 38px;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 540px;
+  }
+
+  .prob-strip {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    background: #F7F5EF;
+    margin-bottom: 2rem;
+  }
+
+  .prob-lbl {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chip {
+    font-size: 13px;
+    padding: 6px 13px;
+    border: 1px solid var(--border-med);
+    border-radius: 20px;
+    color: var(--text-mid);
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .chip:hover { border-color: var(--gold); color: var(--gold-text); }
+  .chip.on { border-color: var(--gold); color: var(--gold-text); background: var(--gold-pale); }
+
+  .value-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+
+  .vp {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    background: var(--surface);
+  }
+
+  .vp-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--gold-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .vp-icon svg { width: 13px; height: 13px; stroke: var(--gold-dark); fill: none; stroke-width: 2; }
+  .vp-t { font-size: 12px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .vp-d { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+  .btn-primary {
+    width: 100%;
+    padding: 15px 24px;
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.01em;
+    transition: background 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--gold-dark); }
+
+  .hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+
+  /* --- QUIZ --- */
+  .prog {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+  }
+
+  .prog-f {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .q-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 0.5rem; }
+
+  .qtag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--gold-pale);
+    color: var(--gold-text);
+    font-weight: 500;
+  }
+
+  .qcnt { font-size: 12px; color: var(--text-muted); }
+
+  .qtxt {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 22px;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 0.4rem;
+  }
+
+  .qctx {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .opts { display: flex; flex-direction: column; gap: 9px; }
+
+  .opt {
+    text-align: left;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.5;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .opt:hover { border-color: var(--gold); background: #FFFDF8; }
+  .opt.sel { border-color: var(--gold); background: var(--gold-pale); }
+  .opt.sel .dot { background: var(--gold); border-color: var(--gold); }
+  .opt.sel .dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: white; display: block; margin: 4px auto 0; }
+
+  .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--border-med);
+    flex-shrink: 0;
+    margin-top: 2px;
+    background: white;
+  }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; }
+
+  .btn-back {
+    padding: 11px 18px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .btn-back:hover { border-color: var(--border-med); color: var(--text); }
+
+  .btn-next {
+    padding: 11px 26px;
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    opacity: 0.35;
+    pointer-events: none;
+    transition: opacity 0.2s, background 0.15s;
+  }
+
+  .btn-next.on { opacity: 1; pointer-events: auto; }
+  .btn-next.on:hover { background: var(--gold-dark); }
+
+  /* --- GATE --- */
+  .gate-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    background: var(--surface);
+    margin-bottom: 1rem;
+  }
+
+  .blur-score {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 64px;
+    color: var(--text);
+    line-height: 1;
+    filter: blur(10px);
+    user-select: none;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .blur-denom { font-size: 24px; color: var(--text-muted); }
+  .gate-band { font-size: 14px; color: var(--text-muted); margin-bottom: 1.25rem; }
+
+  .preview-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .pp {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    background: #F7F5EF;
+  }
+
+  .pp-name { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+  .pp-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 5px; }
+  .pp-fill { height: 100%; border-radius: 2px; filter: blur(3px); }
+  .pp-val { font-size: 16px; font-weight: 500; color: var(--text); filter: blur(6px); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+  .gate-ask {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .gate-sub { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem; }
+
+  .what-get { display: flex; flex-direction: column; gap: 7px; margin-bottom: 1.25rem; }
+
+  .wg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+
+  .wg-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .wg-dot svg { width: 9px; height: 9px; stroke: var(--gold-dark); fill: none; stroke-width: 2.5; }
+
+  .field-row { display: flex; gap: 8px; margin-bottom: 0.75rem; }
+
+  .field-row input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid var(--border-med);
+    border-radius: var(--radius-sm);
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .field-row input:focus { border-color: var(--gold); }
+  .field-row input::placeholder { color: var(--text-muted); }
+
+  .err { font-size: 12px; color: #A32D2D; margin-bottom: 0.6rem; display: none; }
+
+  .btn-unlock {
+    width: 100%;
+    padding: 14px;
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 0.6rem;
+    transition: background 0.15s;
+  }
+
+  .btn-unlock:hover { background: var(--gold-dark); }
+  .privacy { font-size: 11px; color: var(--text-muted); text-align: center; }
+
+  /* --- RESULTS --- */
+  .r-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 500; margin-bottom: 0.4rem; }
+
+  .r-score-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 0.25rem;
+  }
+
+  .r-score {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 64px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .r-denom { font-size: 22px; color: var(--text-muted); }
+  .r-band { font-size: 14px; color: var(--text-muted); margin-bottom: 1rem; }
+
+  .r-track { height: 4px; background: var(--border); border-radius: 3px; margin-bottom: 2rem; }
+  .r-track-f { height: 100%; border-radius: 3px; background: var(--gold); width: 0; transition: width 1.2s ease; }
+
+  .p-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .pc {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    background: var(--surface);
+  }
+
+  .pc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .pc-nm { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); font-weight: 500; }
+  .pc-v { font-size: 17px; font-weight: 500; color: var(--text); }
+  .pc-bar { height: 3px; background: var(--border); border-radius: 2px; }
+  .pc-f { height: 100%; border-radius: 2px; }
+
+  .fix-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    background: var(--surface);
+    margin-bottom: 1.5rem;
+  }
+
+  .fix-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 0.75rem; }
+
+  .fix-ic {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--gold-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .fix-ic svg { width: 16px; height: 16px; stroke: var(--gold-dark); fill: none; stroke-width: 2; }
+
+  .fix-t {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .fix-b { font-size: 13px; color: var(--text-mid); line-height: 1.7; margin-bottom: 1rem; }
+
+  .fix-steps { display: flex; flex-direction: column; gap: 8px; }
+
+  .fs {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #F7F5EF;
+  }
+
+  .fs-n {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .fs-t { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4; }
+  .fs-d { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+  .fs-w { font-size: 11px; color: var(--gold-dark); margin-top: 4px; font-weight: 500; }
+
+  .cta-card {
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    text-align: center;
+    background: var(--surface);
+  }
+
+  .cta-badge {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--gold-pale);
+    color: var(--gold-text);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-t {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .cta-s { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.6; }
+
+  .btn-cta {
+    width: 100%;
+    padding: 13px;
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 9px;
+    transition: background 0.15s;
+  }
+
+  .btn-cta:hover { background: var(--gold-dark); }
+
+  .btn-shr {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid var(--border-med);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-mid);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .btn-shr:hover { border-color: var(--gold); color: var(--gold-text); }
+
+  .shr-ok { font-size: 12px; color: var(--gold-dark); text-align: center; margin-top: 8px; display: none; }
+
+  .footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 520px) {
+    .hero-title { font-size: 28px; }
+    .value-row { grid-template-columns: 1fr; }
+    .preview-pillars, .p-grid { grid-template-columns: 1fr; }
+    .field-row { flex-direction: column; }
+    .blur-score, .r-score { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="logo-bar">
+    <div class="logo-mark">
+      <svg viewBox="0 0 16 16"><path d="M8 2v12M3 7l5-5 5 5"/></svg>
+    </div>
+    <span class="logo-name">Performance Diagnostic</span>
+  </div>
+
+  <!-- INTRO -->
+  <div class="screen active" id="s-intro">
+    <div class="eyebrow">Free — 90 seconds</div>
+    <h1 class="hero-title">You know something's costing you. Find out exactly what.</h1>
+    <p class="hero-sub">Answer 10 targeted questions. Get your performance score, your weakest pillar identified, and a 3-step fix protocol — delivered to your inbox the moment you're done.</p>
+
+    <div class="prob-strip">
+      <div class="prob-lbl">What's showing up most right now? Pick all that apply.</div>
+      <div class="chips" id="chips">
+        <span class="chip" data-v="energy">Energy crashes</span>
+        <span class="chip" data-v="sleep">Poor sleep</span>
+        <span class="chip" data-v="stress">Constant stress</span>
+        <span class="chip" data-v="decisions">Decision fatigue</span>
+        <span class="chip" data-v="focus">Can't focus</span>
+        <span class="chip" data-v="body">Body breaking down</span>
+      </div>
+    </div>
+
+    <div class="value-row">
+      <div class="vp">
+        <div class="vp-icon"><svg viewBox="0 0 13 13"><circle cx="6.5" cy="6.5" r="5"/><path d="M6.5 4v3.5l2 1"/></svg></div>
+        <div class="vp-t">90 seconds</div>
+        <div class="vp-d">10 questions, zero fluff</div>
+      </div>
+      <div class="vp">
+        <div class="vp-icon"><svg viewBox="0 0 13 13"><path d="M2 6.5l3 3 6-6"/></svg></div>
+        <div class="vp-t">Real fix, not a score</div>
+        <div class="vp-d">3-step protocol for your gap</div>
+      </div>
+      <div class="vp">
+        <div class="vp-icon"><svg viewBox="0 0 13 13"><rect x="1.5" y="2.5" width="10" height="8" rx="1.5"/><path d="M1.5 6h10"/></svg></div>
+        <div class="vp-t">Sent to your inbox</div>
+        <div class="vp-d">Full results + protocol emailed</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startQuiz()">Run my diagnostic — it's free</button>
+    <p class="hint">Takes 90 seconds. Results delivered to your inbox instantly.</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="s-quiz">
+    <div class="prog"><div class="prog-f" id="prog-f" style="width:0%"></div></div>
+    <div class="q-meta">
+      <span class="qtag" id="qtag"></span>
+      <span class="qcnt" id="qcnt"></span>
+    </div>
+    <div class="qtxt" id="qtxt"></div>
+    <div class="qctx" id="qctx"></div>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="btn-back" id="btn-back" onclick="goBack()">Back</button>
+      <button class="btn-next" id="btn-next" onclick="goNext()">Continue</button>
+    </div>
+  </div>
+
+  <!-- EMAIL GATE -->
+  <div class="screen" id="s-gate">
+    <div class="gate-card">
+      <div class="eyebrow">Your diagnostic is ready</div>
+      <div class="blur-score"><span id="gate-score">72</span><span class="blur-denom">/100</span></div>
+      <div class="gate-band" id="gate-band"></div>
+
+      <div class="preview-pillars" id="gate-pillars"></div>
+
+      <hr class="divider">
+
+      <div class="gate-ask">Where should we send your full results?</div>
+      <p class="gate-sub">Your score breakdown, weakest pillar analysis, and personalised 3-step protocol will be emailed to you instantly.</p>
+
+      <div class="what-get">
+        <div class="wg-item"><div class="wg-dot"><svg viewBox="0 0 9 9"><path d="M1.5 4.5l2 2 4-4"/></svg></div>Full pillar-by-pillar score breakdown</div>
+        <div class="wg-item"><div class="wg-dot"><svg viewBox="0 0 9 9"><path d="M1.5 4.5l2 2 4-4"/></svg></div>Your #1 performance leak, named precisely</div>
+        <div class="wg-item"><div class="wg-dot"><svg viewBox="0 0 9 9"><path d="M1.5 4.5l2 2 4-4"/></svg></div>3-step protocol you can start today</div>
+        <div class="wg-item"><div class="wg-dot"><svg viewBox="0 0 9 9"><path d="M1.5 4.5l2 2 4-4"/></svg></div>No spam. One email. Unsubscribe anytime.</div>
+      </div>
+
+      <div class="field-row">
+        <input type="text" id="inp-name" placeholder="First name" />
+        <input type="email" id="inp-email" placeholder="Work email" />
+      </div>
+      <div class="err" id="err-msg">Please enter your name and a valid email address.</div>
+      <button class="btn-unlock" onclick="unlockResults()">Unlock my full results</button>
+      <p class="privacy">Your data is private. We never sell or share your information.</p>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="s-result">
+    <div style="margin-bottom:2rem">
+      <div class="r-eyebrow">Your performance diagnostic</div>
+      <div class="r-score-row">
+        <div class="r-score" id="r-score">—</div>
+        <div class="r-denom">/100</div>
+      </div>
+      <div class="r-band" id="r-band"></div>
+      <div class="r-track"><div class="r-track-f" id="r-track-f"></div></div>
+    </div>
+
+    <div class="p-grid" id="p-grid"></div>
+
+    <div class="fix-card" id="fix-card">
+      <div class="fix-hdr">
+        <div class="fix-ic"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></div>
+        <div class="fix-t" id="fix-t"></div>
+      </div>
+      <div class="fix-b" id="fix-b"></div>
+      <div class="fix-steps" id="fix-steps"></div>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-badge">Complimentary — no obligation</div>
+      <div class="cta-t">Want a full protocol built around your score?</div>
+      <p class="cta-s">Book a 30-minute Health Strategy Session. We'll design a personalised intervention mapped to your weakest pillar and your business stage.</p>
+      <button class="btn-cta" onclick="window.open('https://calendly.com','_blank')">Book my strategy session</button>
+      <button class="btn-shr" onclick="doShare()">Share my score on LinkedIn</button>
+      <div class="shr-ok" id="shr-ok">Score copied — paste into LinkedIn with your caption</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2026 &nbsp;&middot;&nbsp; Entrepreneur Performance Diagnostic &nbsp;&middot;&nbsp; All rights reserved
+  </div>
+
+</div>
+
+<script>
+const Qs = [
+  {tag:"Energy", text:"Your natural energy pattern on a typical workday:", ctx:"Be honest — not the version you tell people.", opts:[["Crashes hard by mid-morning",1],["Peaks early, slow decline all day",2],["Holds steady until late afternoon dip",3],["Consistently high with minor fluctuations",5]]},
+  {tag:"Energy", text:"Without caffeine, your afternoon performance would be:", ctx:"If your coffee machine broke at noon.", opts:[["Effectively over",1],["Significantly impaired",2],["Mildly affected",3],["Largely the same",5]]},
+  {tag:"Sleep",  text:"You wake up and your first honest assessment of your mind is:", ctx:"Before you check your phone.", opts:[["Foggy — takes an hour to feel functional",1],["Slow to start but comes online",2],["Alert within 15–20 minutes",3],["Sharp immediately",5]]},
+  {tag:"Sleep",  text:"How often do you wake feeling genuinely restored?", ctx:"Not just not-tired — actually rebuilt.", opts:[["Almost never",1],["Occasionally",2],["Several times a week",4],["Almost every day",5]]},
+  {tag:"Stress", text:"When a high-stakes problem hits unexpectedly, your nervous system:", ctx:"Physical — not your mindset, your body.", opts:[["Spikes — I go into reactive mode",1],["Noticeable tension, hard to think clearly",2],["Mild activation I can work through",3],["Calm and focused — pressure sharpens me",5]]},
+  {tag:"Stress", text:"You have a daily decompression practice that isn't 'weekends' or alcohol:", ctx:"A real nervous system reset protocol.", opts:[["I don't have one",1],["I have something but rarely use it",2],["I do it most weekdays",4],["Daily — completely non-negotiable",5]]},
+  {tag:"Decisions", text:"Quality of decisions made after 7pm vs 10am:", ctx:"Think about your last late-night call or contract review.", opts:[["Noticeably worse — I avoid high-stakes choices late",1],["Often worse but I push through anyway",2],["Mildly affected",3],["Consistently sharp regardless of hour",5]]},
+  {tag:"Decisions", text:"How many decisions feel hard that genuinely shouldn't?", ctx:"Meals, small purchases, minor team questions taking real energy.", opts:[["Many daily — everything feels like effort",1],["Several per week",2],["Occasionally",3],["Rarely — I have systems that reduce low-stakes load",5]]},
+  {tag:"Body", text:"Your last full blood panel and cardiovascular check was:", ctx:"Full metabolic + inflammatory markers, not just cholesterol.", opts:[["Never / can't remember",1],["3+ years ago",2],["1–2 years ago",3],["Within the last 12 months",5]]},
+  {tag:"Body", text:"Structured physical training — not steps, not 'being active' — happens:", ctx:"Programmed resistance or cardio with intent.", opts:[["0–1 days per week",1],["2 days per week",2],["3–4 days per week",4],["5+ days with periodisation",5]]}
+];
+
+const PILLARS = {
+  Energy:    ["Energy & endurance",  "#B7A06A"],
+  Sleep:     ["Sleep & recovery",    "#1D9E75"],
+  Stress:    ["Stress resilience",   "#7F77DD"],
+  Decisions: ["Decision clarity",    "#378ADD"],
+  Body:      ["Physical vitality",   "#D85A30"]
+};
+
+const FIXES = {
+  Energy: {
+    t: "Your energy system needs an architecture reset",
+    b: "Caffeine dependency and afternoon crashes aren't personality traits — they're infrastructure failures. Your body is running a broken fuel cycle: blood sugar instability, compounding sleep debt, and zero recovery windows in your schedule.",
+    steps: [
+      ["Anchor your first 30 minutes", "Eat protein + fat before caffeine. Stabilises blood glucose and prevents the cortisol spike that causes mid-morning crashes.", "Do this tomorrow"],
+      ["Schedule a deliberate energy audit", "Track energy 1–10 every 2 hours for 3 days. You'll know exactly when your performance window opens and closes.", "This week"],
+      ["Eliminate the 2pm caffeine crutch", "Replace with 10 minutes of movement + water. Adenosine clears. Energy returns. Sleep quality immediately improves.", "Starts tonight"]
+    ]
+  },
+  Sleep: {
+    t: "You're making every decision on a cognitive deficit",
+    b: "Poor sleep isn't tiredness — it's degraded prefrontal cortex function, elevated cortisol baseline, impaired emotional regulation, and accelerated cellular ageing. No strategy survives a chronic sleep debt.",
+    steps: [
+      ["Lock a non-negotiable sleep window", "Pick a consistent wake time, work backwards 7.5 hours. Treat it with the protection of a board meeting.", "This week"],
+      ["Build a 20-minute wind-down protocol", "Blue light off. Temperature down. No screens. Your nervous system needs a transition signal, not an on/off switch.", "Tonight"],
+      ["Audit your sleep environment", "Temperature 65–68°F. Blackout dark. Noise managed. Free, immediate, high-ROI changes.", "This weekend"]
+    ]
+  },
+  Stress: {
+    t: "Your stress response has no off-switch",
+    b: "Sustained high performance without a recovery protocol is a withdrawal strategy. You're drawing on a biological account — cortisol load, cardiovascular resilience, telomere length — that doesn't automatically replenish.",
+    steps: [
+      ["Install a daily 10-minute decompression block", "Not relaxation. Nervous system down-regulation. Diaphragmatic breathing (4-7-8 pattern) measurably lowers cortisol within minutes.", "Start today"],
+      ["Audit your stress architecture", "List your 3 biggest chronic stressors. One is a decision you've been avoiding. Make that decision.", "This week"],
+      ["Create a recovery metric", "Track HRV each morning — the most accurate daily measure of your stress load. Awareness changes behaviour.", "This week"]
+    ]
+  },
+  Decisions: {
+    t: "Decision fatigue is degrading your strategic output",
+    b: "Every decision draws on the same finite cognitive resource. Founders who make 200 small decisions daily have less capacity for the 5 important ones. This isn't mindset — it's system design.",
+    steps: [
+      ["Protect your peak decision window", "Identify your sharpest 3-hour window. Schedule all high-stakes decisions there. Block it like surgery.", "Tomorrow"],
+      ["Build a decision elimination list", "Write every recurring decision you made last week. Systematise, delegate, or eliminate 30% by Friday.", "This week"],
+      ["Create low-stakes decision defaults", "Same breakfast, workout time, meeting structure. Each default frees capacity for decisions that actually matter.", "This week"]
+    ]
+  },
+  Body: {
+    t: "Your body is the only asset you cannot replace",
+    b: "You have insurance for equipment. Backups for data. Zero protocol for the asset running everything. Preventive health in your 30s and 40s is the highest-ROI risk management investment you'll ever make.",
+    steps: [
+      ["Book a comprehensive health assessment", "Full metabolic panel, inflammatory markers, cardiovascular risk, hormonal baseline. You cannot manage what you don't measure.", "This week"],
+      ["Start resistance training twice per week", "Two 45-minute sessions. The most potent single intervention for executive function, longevity, and stress resilience.", "This week"],
+      ["Treat your health as a business KPI", "Monthly review: sleep quality, energy average, training consistency, recovery score. What gets measured gets managed.", "Monthly"]
+    ]
+  }
+};
+
+let cur = 0, answers = {}, selVal = null, pP = {}, weakPillar = '', finalScore = 0;
+
+document.querySelectorAll('.chip').forEach(c => {
+  c.onclick = () => c.classList.toggle('on');
+});
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startQuiz() { show('s-quiz'); render(); }
+
+function render() {
+  const q = Qs[cur];
+  document.getElementById('prog-f').style.width = Math.round((cur / Qs.length) * 100) + '%';
+  document.getElementById('qtag').textContent = q.tag;
+  document.getElementById('qcnt').textContent = 'Question ' + (cur + 1) + ' of ' + Qs.length;
+  document.getElementById('qtxt').textContent = q.text;
+  document.getElementById('qctx').textContent = q.ctx;
+  document.getElementById('btn-back').style.visibility = cur === 0 ? 'hidden' : 'visible';
+  selVal = answers[cur] !== undefined ? answers[cur] : null;
+  const ol = document.getElementById('opts'); ol.innerHTML = '';
+  q.opts.forEach(([lbl, val]) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (selVal === val ? ' sel' : '');
+    b.innerHTML = '<div class="dot"></div><span>' + lbl + '</span>';
+    b.onclick = () => pick(val, b);
+    ol.appendChild(b);
+  });
+  updNext();
+}
+
+function pick(val, btn) {
+  selVal = val; answers[cur] = val;
+  document.querySelectorAll('.opt').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel'); updNext();
+}
+
+function updNext() {
+  const nb = document.getElementById('btn-next');
+  nb.textContent = cur === Qs.length - 1 ? 'See my results' : 'Continue';
+  selVal !== null ? nb.classList.add('on') : nb.classList.remove('on');
+}
+
+function goNext() {
+  if (selVal === null) return;
+  if (cur < Qs.length - 1) { cur++; selVal = null; render(); }
+  else showGate();
+}
+
+function goBack() {
+  if (cur > 0) { cur--; selVal = answers[cur] !== undefined ? answers[cur] : null; render(); }
+}
+
+function calcScores() {
+  const pS = {}, pM = {};
+  Object.keys(PILLARS).forEach(p => { pS[p] = 0; pM[p] = 0; });
+  Qs.forEach((q, i) => {
+    const best = Math.max(...q.opts.map(o => o[1]));
+    pM[q.tag] = (pM[q.tag] || 0) + best;
+    pS[q.tag] = (pS[q.tag] || 0) + (answers[i] || 0);
+  });
+  Object.keys(PILLARS).forEach(p => { pP[p] = Math.round((pS[p] / pM[p]) * 100); });
+  finalScore = Math.round(Object.values(pP).reduce((a, b) => a + b, 0) / Object.keys(PILLARS).length);
+  weakPillar = Object.keys(PILLARS)[0];
+  Object.keys(PILLARS).forEach(p => { if (pP[p] < pP[weakPillar]) weakPillar = p; });
+}
+
+function getBand(s) {
+  if (s >= 80) return 'High performer — optimising for longevity';
+  if (s >= 60) return 'Functional but running below your ceiling';
+  if (s >= 40) return 'Performance debt is accumulating quietly';
+  return 'Your body is sending a hard warning signal';
+}
+
+function showGate() {
+  calcScores();
+  show('s-gate');
+  document.getElementById('gate-score').textContent = finalScore;
+  document.getElementById('gate-band').textContent = getBand(finalScore);
+  const gp = document.getElementById('gate-pillars'); gp.innerHTML = '';
+  Object.keys(PILLARS).forEach(p => {
+    const [name, col] = PILLARS[p];
+    const d = document.createElement('div'); d.className = 'pp';
+    d.innerHTML = '<div class="pp-name">' + name + '</div><div class="pp-bar"><div class="pp-fill" style="width:' + pP[p] + '%;background:' + col + '"></div></div><div class="pp-val">' + pP[p] + '</div>';
+    gp.appendChild(d);
+  });
+}
+
+function unlockResults() {
+  const name = document.getElementById('inp-name').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const err = document.getElementById('err-msg');
+  if (!name || !emailOk) { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+
+  // ── Replace this block with your CRM / email platform API call ──
+  console.log('New lead:', { name, email, score: finalScore, weakPillar, pillars: pP });
+  // ────────────────────────────────────────────────────────────────
+
+  show('s-result');
+  document.getElementById('r-score').textContent = finalScore;
+  document.getElementById('r-band').textContent = getBand(finalScore);
+  setTimeout(() => { document.getElementById('r-track-f').style.width = finalScore + '%'; }, 100);
+
+  const pg = document.getElementById('p-grid'); pg.innerHTML = '';
+  Object.keys(PILLARS).forEach(p => {
+    const [nm, col] = PILLARS[p]; const isW = p === weakPillar;
+    const d = document.createElement('div'); d.className = 'pc';
+    if (isW) d.style.border = '1.5px solid ' + col;
+    d.innerHTML = '<div class="pc-top"><span class="pc-nm">' + nm + (isW ? ' ★' : '') + '</span><span class="pc-v">' + pP[p] + '</span></div><div class="pc-bar"><div class="pc-f" style="width:' + pP[p] + '%;background:' + col + '"></div></div>';
+    pg.appendChild(d);
+  });
+
+  const fix = FIXES[weakPillar];
+  document.getElementById('fix-t').textContent = fix.t;
+  document.getElementById('fix-b').textContent = fix.b;
+  const fs = document.getElementById('fix-steps'); fs.innerHTML = '';
+  fix.steps.forEach(([t, d, w], i) => {
+    const el = document.createElement('div'); el.className = 'fs';
+    el.innerHTML = '<div class="fs-n">' + (i + 1) + '</div><div><div class="fs-t">' + t + '</div><div class="fs-d">' + d + '</div><div class="fs-w">When: ' + w + '</div></div>';
+    fs.appendChild(el);
+  });
+}
+
+function doShare() {
+  const txt = 'Just ran a 90-second performance diagnostic and scored ' + finalScore + '/100.\n\nMost founders optimise revenue, team, product — then wonder why they\'re still underperforming.\n\nThe engine has a leak. Worth 90 seconds to find yours.';
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  document.getElementById('shr-ok').style.display = 'block';
+}
+</script>
+</body>
+</html>
