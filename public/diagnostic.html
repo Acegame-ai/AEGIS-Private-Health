@@ -9,10 +9,10 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --gold: #B7A06A;
-    --gold-dark: #8C7845;
-    --gold-pale: #F5EDD8;
-    --gold-text: #5C4A1E;
+    --gold: #0065cd;
+    --gold-dark: #0050a3;
+    --gold-pale: #e0edf9;
+    --gold-text: #003d7a;
     --bg: #FAFAF8;
     --surface: #FFFFFF;
     --border: rgba(0,0,0,0.09);
@@ -736,7 +736,7 @@
       <div class="cta-badge">Complimentary — no obligation</div>
       <div class="cta-t">Want a full protocol built around your score?</div>
       <p class="cta-s">Book a 30-minute Health Strategy Session. We'll design a personalised intervention mapped to your weakest pillar and your business stage.</p>
-      <button class="btn-cta" onclick="window.open('https://calendly.com','_blank')">Book my strategy session</button>
+      <button class="btn-cta" onclick="window.open('https://calendly.com/tokunbofasuyi/new-meeting','_blank')">Book my strategy session</button>
       <button class="btn-shr" onclick="doShare()">Share my score on LinkedIn</button>
       <div class="shr-ok" id="shr-ok">Score copied — paste into LinkedIn with your caption</div>
     </div>
@@ -749,6 +749,25 @@
 </div>
 
 <script>
+// ═══════════════════════════════════════════════════════════════
+// GOHIGHLEVEL CONFIGURATION — ADD YOUR CREDENTIALS HERE
+// ═══════════════════════════════════════════════════════════════
+const GOHIGHLEVEL_CONFIG = {
+  // Get these from: Settings > API > API Keys in your GoHighLevel account
+  API_KEY: 'YOUR_GHL_API_KEY_HERE',          // Required: Your GHL API key
+  LOCATION_ID: 'YOUR_GHL_LOCATION_ID_HERE',  // Required: Your location ID
+  
+  // Optional: Use custom webhook instead of API (recommended for simplicity)
+  WEBHOOK_URL: 'https://project-5vedt.vercel.app/api/proxy',  // If set, will use webhook instead of API
+  
+  // Optional: Tag contacts automatically
+  TAGS: ['aegis_diagnostic_user'],
+  
+  // Debug mode - set to true to see console logs of what's being sent
+  DEBUG: true
+};
+// ═══════════════════════════════════════════════════════════════
+
 const Qs = [
   {tag:"Energy", text:"Your natural energy pattern on a typical workday:", ctx:"Be honest — not the version you tell people.", opts:[["Crashes hard by mid-morning",1],["Peaks early, slow decline all day",2],["Holds steady until late afternoon dip",3],["Consistently high with minor fluctuations",5]]},
   {tag:"Energy", text:"Without caffeine, your afternoon performance would be:", ctx:"If your coffee machine broke at noon.", opts:[["Effectively over",1],["Significantly impaired",2],["Mildly affected",3],["Largely the same",5]]},
@@ -763,7 +782,7 @@ const Qs = [
 ];
 
 const PILLARS = {
-  Energy:    ["Energy & endurance",  "#B7A06A"],
+  Energy:    ["Energy & endurance",  "#0065cd"],
   Sleep:     ["Sleep & recovery",    "#1D9E75"],
   Stress:    ["Stress resilience",   "#7F77DD"],
   Decisions: ["Decision clarity",    "#378ADD"],
@@ -917,9 +936,17 @@ function unlockResults() {
   if (!name || !emailOk) { err.style.display = 'block'; return; }
   err.style.display = 'none';
 
-  // ── Replace this block with your CRM / email platform API call ──
-  console.log('New lead:', { name, email, score: finalScore, weakPillar, pillars: pP });
-  // ────────────────────────────────────────────────────────────────
+  // ── SEND DATA TO GOHIGHLEVEL ──
+  sendToGoHighLevel({
+    firstName: name,
+    email: email,
+    score: finalScore,
+    weakPillar: weakPillar,
+    pillars: pP,
+    answers: answers,
+    timestamp: new Date().toISOString()
+  });
+  // ────────────────────────────────
 
   show('s-result');
   document.getElementById('r-score').textContent = finalScore;
@@ -951,6 +978,131 @@ function doShare() {
   if (navigator.clipboard) navigator.clipboard.writeText(txt);
   document.getElementById('shr-ok').style.display = 'block';
 }
+
+// ═══════════════════════════════════════════════════════════════
+// GOHIGHLEVEL INTEGRATION FUNCTION
+// ═══════════════════════════════════════════════════════════════
+async function sendToGoHighLevel(data) {
+  if (GOHIGHLEVEL_CONFIG.DEBUG) {
+    console.log('📊 Sending lead to GoHighLevel:', data);
+  }
+
+  // OPTION 1: Use Webhook (Simpler - Recommended)
+  if (GOHIGHLEVEL_CONFIG.WEBHOOK_URL) {
+    try {
+      const response = await fetch(GOHIGHLEVEL_CONFIG.WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          source: 'Performance Diagnostic',
+          tags: GOHIGHLEVEL_CONFIG.TAGS
+        })
+      });
+
+      if (GOHIGHLEVEL_CONFIG.DEBUG) {
+        console.log('✅ Webhook sent:', response.status);
+      }
+
+      return response.ok;
+    } catch (error) {
+      console.error('❌ Webhook error:', error);
+      return false;
+    }
+  }
+
+  // OPTION 2: Use GoHighLevel API (More control)
+  if (!GOHIGHLEVEL_CONFIG.API_KEY || GOHIGHLEVEL_CONFIG.API_KEY === 'YOUR_GHL_API_KEY_HERE') {
+    console.warn('⚠️ GoHighLevel not configured. Add your credentials at the top of the script.');
+    if (GOHIGHLEVEL_CONFIG.DEBUG) {
+      console.log('Would have sent:', data);
+    }
+    return false;
+  }
+
+  try {
+    // Create/update contact in GoHighLevel
+    const contactPayload = {
+      firstName: data.firstName,
+      email: data.email,
+      tags: GOHIGHLEVEL_CONFIG.TAGS,
+      customFields: [
+        { key: 'performance_score', value: data.score.toString() },
+        { key: 'weakest_pillar', value: data.weakPillar },
+        { key: 'energy_score', value: data.pillars.Energy.toString() },
+        { key: 'sleep_score', value: data.pillars.Sleep.toString() },
+        { key: 'stress_score', value: data.pillars.Stress.toString() },
+        { key: 'decision_score', value: data.pillars.Decisions.toString() },
+        { key: 'body_score', value: data.pillars.Body.toString() },
+        { key: 'diagnostic_date', value: data.timestamp }
+      ],
+      source: 'Performance Diagnostic - Website'
+    };
+
+    const response = await fetch(`https://rest.gohighlevel.com/v1/contacts/`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${GOHIGHLEVEL_CONFIG.API_KEY}`,
+        'Content-Type': 'application/json',
+        'Version': '2021-07-28'
+      },
+      body: JSON.stringify(contactPayload)
+    });
+
+    const result = await response.json();
+    
+    if (GOHIGHLEVEL_CONFIG.DEBUG) {
+      console.log('✅ GoHighLevel API response:', result);
+    }
+
+    // Optionally add a note with detailed results
+    if (response.ok && result.contact) {
+      await addNoteToContact(result.contact.id, data);
+    }
+
+    return response.ok;
+  } catch (error) {
+    console.error('❌ GoHighLevel API error:', error);
+    return false;
+  }
+}
+
+// Add detailed note to contact with full diagnostic results
+async function addNoteToContact(contactId, data) {
+  try {
+    const noteContent = `
+🎯 Performance Diagnostic Results
+━━━━━━━━━━━━━━━━━━━━━━━━
+📊 Overall Score: ${data.score}/100
+⚠️ Weakest Pillar: ${data.weakPillar}
+
+📈 Pillar Breakdown:
+• Energy: ${data.pillars.Energy}/100
+• Sleep: ${data.pillars.Sleep}/100  
+• Stress: ${data.pillars.Stress}/100
+• Decisions: ${data.pillars.Decisions}/100
+• Body: ${data.pillars.Body}/100
+
+📅 Completed: ${new Date(data.timestamp).toLocaleString()}
+    `.trim();
+
+    await fetch(`https://rest.gohighlevel.com/v1/contacts/${contactId}/notes`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${GOHIGHLEVEL_CONFIG.API_KEY}`,
+        'Content-Type': 'application/json',
+        'Version': '2021-07-28'
+      },
+      body: JSON.stringify({
+        body: noteContent,
+        userId: GOHIGHLEVEL_CONFIG.LOCATION_ID
+      })
+    });
+  } catch (error) {
+    console.error('Note creation failed:', error);
+  }
+}
+// ═══════════════════════════════════════════════════════════════
 </script>
 </body>
 </html>

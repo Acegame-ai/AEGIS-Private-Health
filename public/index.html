@@ -9,7 +9,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --gold:#B7A06A;--gold-dark:#8C7845;--gold-pale:#F5EDD8;--gold-text:#5C4A1E;
+  --gold:#0065cd;--gold-dark:#0050a3;--gold-pale:#e0edf9;--gold-text:#003d7a;
   --dark:#1A1A18;--mid:#555550;--muted:#888882;--bg:#FAFAF8;--white:#FFFFFF;
   --border:#E0DDD5;--teal:#1D9E75;--coral:#D85A30;--purple:#7F77DD;--blue:#378ADD;
 }
@@ -219,7 +219,8 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .media-strip{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--white);border:.5px solid var(--border);border-radius:10px;flex-wrap:wrap}
 .media-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500;white-space:nowrap}
 .media-sep{width:.5px;height:16px;background:var(--border)}
-.media-item{font-size:12px;color:var(--mid);font-style:italic}
+.media-item{font-size:12px;color:var(--mid);font-style:italic;text-decoration:none;transition:color .15s}
+.media-item:hover{color:var(--gold)}
 
 /* ═══════════════════════════════════════════
    11. DESIRE — PRICE REVEAL
@@ -316,7 +317,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
       <div class="logo-mark"><svg viewBox="0 0 13 13"><path d="M6.5 1v11M2 6.5h9"/></svg></div>
       <span class="logo-name">AEGIS Private Health</span>
     </a>
-    <a href="#action" class="nav-pill">Take the diagnostic — free</a>
+    <a href="diagnostic.html" class="nav-pill">Take the diagnostic — free</a>
   </div>
 </nav>
 
@@ -340,7 +341,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   </p>
   <p class="hero-proof-line">Taken by <span>founders, CEOs and operators</span> who know something is costing them — but haven't named it yet.</p>
   <div class="cta-cluster">
-    <a href="#action" class="btn-main">Run my diagnostic — it's free</a>
+    <a href="diagnostic.html" class="btn-main">Run my diagnostic — it's free</a>
     <a href="#how-it-works" class="btn-ghost">See how it works</a>
   </div>
   <p class="cta-note"><b>No credit card.</b> No fluff. One email. Results delivered instantly.</p>
@@ -366,14 +367,14 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   <div class="story-grid">
     <div class="story-avatar-col">
       <div class="story-avatar">Dr</div>
-      <div class="story-name">Dr. [Your Name]</div>
+      <div class="story-name">Dr. Tokunbo Fasuyi</div>
       <div class="story-title">Physician · Founder Health Strategist<br>AEGIS Private Health</div>
       <div class="credentials">
-        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Qualified physician, [X] years clinical practice</div>
+        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Qualified physician, 22 years clinical practice</div>
+        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>MBBS, MPH, MRCGP</div>
         <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>John Maxwell Certified Coach</div>
         <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Founder, AEGIS Private Health</div>
         <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Works exclusively with founders &amp; leaders</div>
-        <div class="cred-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Expert in performance longevity medicine</div>
       </div>
     </div>
     <div class="story-text">
@@ -561,7 +562,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   <!-- Pillar cards -->
   <div class="section-eyebrow" style="margin-bottom:1rem">The 5 performance pillars</div>
   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
-    <div style="border-radius:10px;padding:1rem .85rem;background:var(--white);border-top:3px solid #B7A06A;border:.5px solid var(--border);border-top-width:3px">
+    <div style="border-radius:10px;padding:1rem .85rem;background:var(--white);border-top:3px solid #0065cd;border:.5px solid var(--border);border-top-width:3px">
       <div style="font-size:12px;font-weight:500;color:var(--dark);margin-bottom:3px">Energy</div>
       <div style="font-size:11px;color:var(--muted);line-height:1.4">Fuel cycle, crashes, caffeine dependency</div>
     </div>
@@ -744,8 +745,8 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   <div class="cred-grid">
     <div class="cred-card">
       <div class="cred-card-label">Medical Qualification</div>
-      <div class="cred-card-val">[Your Medical Degree] — [Institution]</div>
-      <div class="cred-card-sub">[X] years of clinical practice across [specialisms]</div>
+      <div class="cred-card-val">MBBS, MPH, MRCGP</div>
+      <div class="cred-card-sub">UniLagos · Cardiff University UK · Harvard · Over two decades of clinical practice</div>
     </div>
     <div class="cred-card">
       <div class="cred-card-label">Coaching Certification</div>
@@ -765,15 +766,17 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   </div>
 
   <div class="media-strip">
-    <span class="media-label">As featured in / spoken at</span>
+    <span class="media-label">As featured in</span>
     <div class="media-sep"></div>
-    <span class="media-item">[Publication or event]</span>
+    <a href="https://punchng.com/public-health-investments-crucial-for-economic-stability-fasuyi-ceo-aegis/" target="_blank" class="media-item">Punch</a>
     <div class="media-sep"></div>
-    <span class="media-item">[Publication or event]</span>
+    <a href="https://guardian.ng/features/health/care-coordination-key-to-effective-healthcare-delivery-dr-fasuyi/" target="_blank" class="media-item">The Guardian</a>
     <div class="media-sep"></div>
-    <span class="media-item">[Publication or event]</span>
+    <a href="https://www.premiumtimesng.com/entertainment/naija-fashion/844803-broken-doctor-patient-relationships-fuelling-medical-tourism-in-nigeria-expert.html" target="_blank" class="media-item">Premium Times</a>
     <div class="media-sep"></div>
-    <span class="media-item">[Podcast or platform]</span>
+    <a href="https://dailytrust.com/physician-urges-adoption-of-data-driven-healthcare-model/?noamp=available" target="_blank" class="media-item">Daily Trust</a>
+    <div class="media-sep"></div>
+    <a href="https://nannews.ng/2025/12/23/physician-calls-for-trust-transparency-in-nigerias-healthcare/" target="_blank" class="media-item">NAN News</a>
   </div>
 </section>
 
@@ -816,7 +819,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <div class="action-eyebrow">Free diagnostic · No obligation · Results instantly</div>
     <h2 class="action-headline">Open the last<br><em>spreadsheet.</em></h2>
     <p class="action-sub">90 seconds. Your performance score, your weakest pillar, and your personalised fix protocol — in your inbox before your next meeting.</p>
-    <a href="YOUR-DIAGNOSTIC-LINK-HERE" class="btn-main" style="font-size:16px;padding:18px 44px">Run my diagnostic now — it's free</a>
+    <a href="diagnostic.html" class="btn-main" style="font-size:16px;padding:18px 44px">Run my diagnostic now — it's free</a>
     <p class="action-note">Free · No credit card · One email · Unsubscribe anytime · Results delivered instantly</p>
     <div class="action-trust">
       <div class="at-item"><svg viewBox="0 0 12 12"><path d="M2 6l2.5 2.5L10 3"/></svg>Physician-designed</div>
@@ -903,7 +906,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 <div style="text-align:center;padding:2rem 0 3rem">
   <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:500;margin-bottom:.6rem">Still here? That means something.</div>
   <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--dark);margin-bottom:.75rem;line-height:1.2">The spreadsheet isn't going to open itself.</div>
-  <a href="YOUR-DIAGNOSTIC-LINK-HERE" class="btn-main">Run my diagnostic — free</a>
+<a href="diagnostic.html" class="btn-main">Run my diagnostic — free</a>
   <p style="font-size:12px;color:var(--muted);margin-top:.75rem">90 seconds · Free · No credit card · Results to inbox</p>
 </div>
 
@@ -917,9 +920,9 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <p style="margin-top:.5rem">Physician-designed performance health for founders &amp; leaders.</p>
   </div>
   <div class="footer-links">
-    <a href="YOUR-DIAGNOSTIC-LINK-HERE">Take the diagnostic</a>
-    <a href="YOUR-STRATEGY-SESSION-LINK">Book a strategy session</a>
-    <a href="mailto:hello@yourdomain.com">Contact</a>
+    <a href="diagnostic.html">Take the diagnostic</a>
+    <a href="https://calendly.com/tokunbofasuyi/new-meeting">Book a strategy session</a>
+    <a href="mailto:support@aegisprivatehealth.com">Contact</a>
   </div>
   <div class="footer-copy">&copy; 2026 AEGIS Private Health &middot; All rights reserved &middot; Your data is private. We never sell or share your information.</div>
 </footer>
